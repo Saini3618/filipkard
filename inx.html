@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Delivery Address - Dark Mode</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #121212;
+      color: #f0f0f0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .stepper div {
+      text-align: center;
+      flex: 1;
+      position: relative;
+    }
+
+    .stepper div::after {
+      content: '';
+      position: absolute;
+      height: 2px;
+      width: 100%;
+      background: #333;
+      top: 15px;
+      left: 50%;
+      z-index: -1;
+    }
+
+    .stepper div:last-child::after {
+      display: none;
+    }
+
+    .stepper div span {
+      display: inline-block;
+      background-color: #4A90E2;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      line-height: 28px;
+      margin-bottom: 5px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input, select {
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #444;
+      border-radius: 4px;
+      font-size: 16px;
+      background-color: #2a2a2a;
+      color: #f0f0f0;
+    }
+
+    input::placeholder, select {
+      color: #ccc;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .row input, .row select {
+      flex: 1;
+    }
+
+    .submit-btn {
+      padding: 14px;
+      background-color: #e6611c;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #d25514;
+    }
+
+    @media (max-width: 600px) {
+      .row {
+        flex-direction: column;
+      }
+    }
+  </style>
+
+
+
+</head>
+<body>
+  <div class="container">
+    <h2>Add Delivery Address</h2>
+    <div class="stepper">
+      <div><span>1</span><br>Address</div>
+      <div><span>2</span><br>Order Summary</div>
+      <div><span>3</span><br>Payment</div>
+    </div>
+    <form onsubmit="return redirectToPage()">
+      <input type="text" id="fullname" placeholder="Full Name (Required)*" required>
+      <input type="tel" id="mobile" placeholder="Mobile number (Required)*" required>
+      <input type="text" id="pincode" placeholder="Pincode (Required)*" required>
+
+      <div class="row">
+        <input type="text" id="city" placeholder="City (Required)*" required>
+        <select id="states" name="states">
+          <option value="">-- Select State --</option>
+          <option value="andhra_pradesh">Andhra Pradesh</option>
+          <option value="arunachal_pradesh">Arunachal Pradesh</option>
+          <option value="assam">Assam</option>
+          <option value="bihar">Bihar</option>
+          <option value="chhattisgarh">Chhattisgarh</option>
+          <option value="goa">Goa</option>
+          <option value="gujarat">Gujarat</option>
+          <option value="haryana">Haryana</option>
+          <option value="himachal_pradesh">Himachal Pradesh</option>
+          <option value="jharkhand">Jharkhand</option>
+          <option value="karnataka">Karnataka</option>
+          <option value="kerala">Kerala</option>
+          <option value="madhya_pradesh">Madhya Pradesh</option>
+          <option value="maharashtra">Maharashtra</option>
+          <option value="manipur">Manipur</option>
+          <option value="meghalaya">Meghalaya</option>
+          <option value="mizoram">Mizoram</option>
+          <option value="nagaland">Nagaland</option>
+          <option value="odisha">Odisha</option>
+          <option value="punjab">Punjab</option>
+          <option value="rajasthan">Rajasthan</option>
+          <option value="sikkim">Sikkim</option>
+          <option value="tamil_nadu">Tamil Nadu</option>
+          <option value="telangana">Telangana</option>
+          <option value="tripura">Tripura</option>
+          <option value="uttar_pradesh">Uttar Pradesh</option>
+          <option value="uttarakhand">Uttarakhand</option>
+          <option value="west_bengal">West Bengal</option>
+        </select>
+        
+      </div>
+
+      <input type="text" id="house" placeholder="House No., Building Name (Required)*" required>
+      <input type="text" id="area" placeholder="Road name, Area, Colony (Required)*" required>
+
+      <button type="submit" class="submit-btn">Save Address</button>
+    </form>
+  </div>
+
+  <script>
+    function redirectToPage() {
+  // Ensure all required fields are filled
+  const fields = ['fullname', 'mobile', 'pincode', 'city', 'states', 'house', 'area'];
+  for (let id of fields) {
+    const input = document.getElementById(id);
+    if (!input.value.trim()) {
+      alert('Please fill out all required fields.');
+      input.focus();
+      return false;
+    }
+  }
+
+  // Redirect to p.html after filling out the form correctly
+  window.location.href = 'p.html'; // Redirect to p.html
+  return false; // Prevent form submission
+}
+
+  </script>
+</body>
+</html>

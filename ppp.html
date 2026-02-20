@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flipkart Lite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f1f3f6;
+}
+
+header {
+  background-color: #2874f0;
+  padding: 10px 20px;
+  color: white;
+}
+
+.search-bar {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.search-bar input {
+  width: 90%;
+  padding: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 4px;
+}
+
+.banner {
+  background: url('./festive-Season-Story-social-1.jpg') no-repeat center center;
+  background-size: cover;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  padding: 0 10px 20px;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: left;
+  background: #fff;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+  transform: scale(1.02);
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.product-card h3 {
+  font-size: 14px;
+  margin: 8px 0 5px;
+}
+
+.discount {
+  color: green;
+  font-size: 13px;
+}
+
+.mrp {
+  color: gray;
+  text-decoration: line-through;
+  margin-left: 5px;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 16px;
+  margin: 4px 0;
+}
+
+ .assured {
+  display: inline-block;
+  width: 80px;
+  height: 20px;
+  background: url('./SwOvZ3r.webp') no-repeat center;
+  background-size: contain;
+  vertical-align: middle;
+  margin-left: 5px;
+} 
+
+.rating {
+  background-color: #388E3C;
+  color: white;
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.delivery {
+  color: green;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.product-card {
+  text-decoration: none;
+  color: inherit;
+}
+
+.seting{
+    width: 100px;
+}
+
+.scroll-header {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  background-color: white;
+  padding: 10px 10px;
+  gap: 20px;
+  border-bottom: 1px solid #ddd;
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+}
+
+.scroll-header::-webkit-scrollbar {
+  display: none; /* hide scrollbar */
+}
+
+.header-item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+  width: 70px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.header-item img {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 4px;
+  object-fit: contain;
+}
+
+
+/* Wrapper for top-right icons */
+.header-icons {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 12px;
+  z-index: 999;
+  align-items: center;
+}
+
+/* Common Icon Styling */
+.header-icons .icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+/* Responsive Size */
+@media (max-width: 768px) {
+  .header-icons .icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+
+</style>
+<body>
+
+  <!-- Header & Search -->
+  <header>
+    <img src="./Q18Ifxk.webp" alt="image" class="seting">
+    <div class="search-bar">
+      <input type="text" placeholder="Search for Products, Brands and More" />
+    </div>
+  </header>
+  <div class="header-icons">
+  
+    <!-- New Add Card Icon -->
+    <img src="./ChatGPT Image Apr 18, 2025, 02_06_06 PM.png" alt="Add Card" class="icon add-card-icon" />
+  </div>
+
+  <!-- Categories -->
+  <div class="scroll-header">
+    <div class="header-item">
+      <img src="./033f3268031fa0ba.webp" alt="Categories" />
+    </div>
+    <div class="header-item">
+      <img src="./0f3d008be60995d4.webp" alt="Offer Zone" />
+      
+    </div>
+    <div class="header-item">
+      <img src="./42f9a853f9181279.webp" alt="Mobiles" />
+     
+    </div>
+    <div class="header-item">
+      <img src="./cbcb478744635781.webp" alt="Fashion" />
+   
+    </div>
+    <div class="header-item">
+      <img src="./913e96c334d04395.webp" alt="Electronics" />
+    
+    </div>
+    <div class="header-item">
+      <img src="./1faac897db7fa1e8.webp" alt="Appliances" />
+      
+    </div>
+
+    <div class="header-item">
+      <img src="./4be8a679014497f0.webp" alt="Home" />
+      
+    </div>
+
+
+    <div class="header-item">
+      <img src="./3e6d75f631ab6055.webp" alt="Toys & Baby" />
+    </div>
+
+    <div class="header-item">
+      <img src="./89d809684711712a.webp" alt="Furniture" />
+    </div>
+
+    <div class="header-item">
+      <img src="./4b0a064d53b4ff28.webp" alt="Flights & Hotel" />
+    </div>
+
+
+    <div class="header-item">
+      <img src="./418dfd603e730185.webp" alt="Sports" />
+    </div>
+
+
+    <div class="header-item">
+      <img src="./356d37e9512c7fcb.webp" alt="Nutrition &more" />
+    </div>
+
+    <div class="header-item">
+      <img src="./824aa3a83b4057eb.webp" alt="Gift Card" />
+    </div>
+
+
+    <!-- Add as many as you want -->
+  </div>
+
+  <!-- Banner -->
+  <div class="banner"></div>
+  <!-- Timer Section -->
+<div id="timer-container" style="text-align: center; padding: 1rem; font-size: 1.5rem; font-weight: bold;">
+  Deal ends in: <span id="countdown">10:00</span>
+</div>
+
+<script>
+  let duration = 10 * 60; // 10 minutes in seconds
+  const countdownElement = document.getElementById('countdown');
+
+  const updateTimer = () => {
+    const minutes = Math.floor(duration / 60);
+    const seconds = duration % 60;
+    countdownElement.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    duration--;
+
+    if (duration < 0) {
+      clearInterval(timer);
+      countdownElement.textContent = "Deal expired!";
+    }
+  };
+
+  updateTimer(); // Initial call
+  const timer = setInterval(updateTimer, 1000);
+</script>
+
+
+  <!-- Product Grid -->
+  <!-- Product Grid -->
+<div class="product-grid">
+    <!-- Product Card 1 -->
+    <a href="inx.html" class="product-card">
+      <img src="./51xQgfxi6WL._SL1500_.jpg" alt="boAt Aavante" />
+      <h3>boAt AAVANTE Bar 3150D...</h3>
+      <p class="discount">25% Off <span class="mrp">₹9999</span></p>
+      <p class="price">₹399 <span class="assured"></span></p>
+      <div class="rating">4.8 ⭐</div>
+      <p class="delivery">Free Delivery in Two Days</p>
+    </a>
+  
+    <!-- Product Card 2 -->
+    <a href="inx.html" class="product-card">
+      <img src="./5171kgKguGL._SL1500_.jpg" alt="OnePlus Bullets" />
+      <h3>OnePlus Bullets Z2 Blueto...</h3>
+      <p class="discount">79% Off <span class="mrp">₹2299</span></p>
+      <p class="price">₹299 <span class="assured"></span></p>
+      <div class="rating">4.8 ⭐</div>
+      <p class="delivery">Free Delivery in Two Days</p>
+    </a>
+  
+    <!-- Product Card 3 -->
+    <a href="inx.html" class="product-card">
+      <img src="./51PVC63RhjS._SX679_.jpg" alt="JBL Bar" />
+      <h3>JBL Bar 9.1, True Wireless...</h3>
+      <p class="discount">98% Off <span class="mrp">₹69999</span></p>
+      <p class="price">₹499 <span class="assured"></span></p>
+      <div class="rating">4.8 ⭐</div>
+      <p class="delivery">Free Delivery in Two Days</p>
+    </a>
+  
+    <!-- Product Card 4 -->
+    <a href="inx.html" class="product-card">
+      <img src="./51oMWaW7tKL._SL1500_.jpg" alt="OnePlus Buds 3" />
+      <h3>OnePlus Buds 3 in Ear T...</h3>
+      <p class="discount">78% Off <span class="mrp">₹6990</span></p>
+      <p class="price">₹299 <span class="assured"></span></p>
+      <div class="rating">4.8 ⭐</div>
+      <p class="delivery">Free Delivery in Two Days</p>
+    </a>
+
+    <a href="inx.html" class="product-card">
+        <img src="./51r7b6DVTCL._SX679_.jpg" alt="OnePlus Buds 3" />
+        <h3>Samsung Soundbar (HW-B67E/XL)...</h3>
+        <p class="discount">88% Off <span class="mrp">₹34999</span></p>
+        <p class="price">₹439 <span class="assured"></span></p>
+        <div class="rating">4.6 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./513mwgxfb8L._SX679_.jpg" alt="OnePlus Buds 3" />
+        <h3>Panasonic Sc-Ht480Gw-K 100W...</h3>
+        <p class="discount">88% Off <span class="mrp">₹10449</span></p>
+        <p class="price">₹349 <span class="assured"></span></p>
+        <div class="rating">4.6 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./61ZEQXGTepL._SX679_.jpg" alt="OnePlus Buds 3" />
+        <h3>Fire-Boltt Phoenix Ultra...</h3>
+        <p class="discount">86% Off <span class="mrp">₹12499</span></p>
+        <p class="price">₹349 <span class="assured"></span></p>
+        <div class="rating">4.6 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./71samik4n+L._SX679_.jpg" alt="OnePlus Buds 3" />
+        <h3>boAt Airdropes 121 Pro...</h3>
+        <p class="discount">78% Off <span class="mrp">₹6990</span></p>
+        <p class="price">₹299 <span class="assured"></span></p>
+        <div class="rating">4.6 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./main-bl_600x.webp" alt="OnePlus Buds 3" />
+        <h3>nlmmortal 200- 7.1 Channel Headphones...</h3>
+        <p class="discount">78% Off <span class="mrp">₹3999</span></p>
+        <p class="price">₹369 <span class="assured"></span></p>
+        <div class="rating">4.8 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./71djbDBVznL._SX522_.jpg" alt="OnePlus Buds 3" />
+        <h3>SONY MHC-V43D High Power...</h3>
+        <p class="discount">94% Off <span class="mrp">₹37,899</span></p>
+        <p class="price">₹429 <span class="assured"></span></p>
+        <div class="rating">4.8 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./91LrR3ahXtL._SX679_.jpg" alt="OnePlus Buds 3" />
+        <h3>Klipsch proMedia Heritage 2.1...</h3>
+        <p class="discount">90% Off <span class="mrp">₹16,499</span></p>
+        <p class="price">₹499 <span class="assured"></span></p>
+        <div class="rating">4.9 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./91MQzfr2gVL._SX679_.jpg" alt="OnePlus Buds 3" />
+        <h3>Phillips Audio MMS2222OB 2.1...</h3>
+        <p class="discount">96% Off <span class="mrp">₹28,999</span></p>
+        <p class="price">₹399 <span class="assured"></span></p>
+        <div class="rating">4.7 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./71657TiFeHL._SX679_.jpg" alt="OnePlus Buds 3" />
+        <h3>iPhone 16 128 GB: 5G Mobile Phone...</h3>
+        <p class="discount">92% Off <span class="mrp">₹79,990</span></p>
+        <p class="price">₹6,499 <span class="assured"></span></p>
+        <div class="rating">4.9 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./61xJlx-3KDL._SX679_.jpg" alt="OnePlus Buds 3" />
+        <h3>iPhone 16 Pro 512 GB:...</h3>
+        <p class="discount">93% Off <span class="mrp">₹1,37,908</span></p>
+        <p class="price">₹9,999 <span class="assured"></span></p>
+        <div class="rating">5.0 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./71uqj6BKnRL._SX679_.jpg" alt="OnePlus Buds 3" />
+        <h3>Samsung Galaxy S25 Ultra 5G...</h3>
+        <p class="discount">94% Off <span class="mrp">₹1,2000</span></p>
+        <p class="price">₹9,990 <span class="assured"></span></p>
+        <div class="rating">4.9 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./61ZY1Xp779L._SX679_.jpg" alt="OnePlus Buds 3" />
+        <h3>Nothing Phone (2) 5G...</h3>
+        <p class="discount">92% Off <span class="mrp">₹38,399</span></p>
+        <p class="price">₹5,799 <span class="assured"></span></p>
+        <div class="rating">4.9 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+      <a href="inx.html" class="product-card">
+        <img src="./61eA9PkZ07L._SX679_.jpg" alt="OnePlus Buds 3" />
+        <h3>Apple 2024 MacBook Pro ...</h3>
+        <p class="discount">96% Off <span class="mrp">₹3,19,990</span></p>
+        <p class="price">₹12,990 <span class="assured"></span></p>
+        <div class="rating">4.6 ⭐</div>
+        <p class="delivery">Free Delivery in Two Days</p>
+      </a>
+
+
+     
+  </div>
+  
+
+</body>
+</html>

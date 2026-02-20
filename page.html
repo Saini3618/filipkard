@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Your UTR Number</title>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --bg: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.2);
+      --text: #f1f5f9;
+      --glow: rgba(59, 130, 246, 0.8);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 3rem;
+      font-size: 2.8rem;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.05);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Hour Light Effect on Image Hover */
+    .card:hover img {
+      box-shadow: 0 0 15px 5px var(--glow);
+      transform: scale(1.05);
+    }
+
+    .caption {
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      background: transparent;
+    }
+
+    /* Hourglass Background Effect */
+    .background-effect {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.1));
+      animation: hourglass 8s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes hourglass {
+      0% {
+        transform: rotate(0deg);
+      }
+      50% {
+        transform: rotate(180deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Overlay modal */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 1rem;
+    }
+
+    .overlay img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 16px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+    }
+
+    .close-overlay {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      font-size: 2.5rem;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .caption {
+        font-size: 1rem;
+      }
+
+      .close-overlay {
+        font-size: 2rem;
+        right: 20px;
+        top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hourglass Background Effect -->
+  <div class="background-effect"></div>
+
+  <div class="container">
+    <h1>How to Find Your UTR Number</h1>
+    <div class="grid">
+      <div class="card" onclick="openImage(this)">
+        <img src="./wetransfer_images-1-jpeg_2025-04-20_0945/images (1).jpeg" alt="Step 1" />
+        <div class="caption">FamPay</div>
+      </div>
+      <div class="card" onclick="openImage(this)">
+        <img src="./wetransfer_images-1-jpeg_2025-04-20_0945/phonepay.jpeg" alt="Step 2" />
+        <div class="caption">PhonePay</div>
+      </div>
+      <div class="card" onclick="openImage(this)">
+        <img src="./wetransfer_images-1-jpeg_2025-04-20_0945/images.png" alt="Step 3" />
+        <div class="caption">Paytem</div>
+      </div>
+      <div class="card" onclick="openImage(this)">
+        <img src="./wetransfer_images-1-jpeg_2025-04-20_0945/rtaImage.webp" alt="Step 4" />
+        <div class="caption">Gpay</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Overlay -->
+  <div class="overlay" id="overlay">
+    <span class="close-overlay" onclick="closeOverlay()">×</span>
+    <img id="fullImg" src="" alt="Zoomed Image" />
+  </div>
+
+  <script>
+    function openImage(card) {
+      const imgSrc = card.querySelector("img").src;
+      const overlay = document.getElementById("overlay");
+      const fullImg = document.getElementById("fullImg");
+
+      fullImg.src = imgSrc;
+      overlay.style.display = "flex";
+    }
+
+    function closeOverlay() {
+      document.getElementById("overlay").style.display = "none";
+    }
+
+    // Optional: Close overlay on Escape key
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeOverlay();
+    });
+  </script>
+</body>
+</html>
